@@ -9,7 +9,6 @@
        1. DESIGN TOKENS & THEME VARIABLES
        ===================================================================== */
     :root {
-      /* Core Brand Palette */
       --graphite: #202522;
       --deep-charcoal: #151A17;
       --mint: #A8DCC0;
@@ -31,23 +30,22 @@
       --key-text-muted: #A4AAA5;
       --key-text-active: #151A17;
       --key-border: #323B36;
-      --key-shadow: 0 4px 0 #101412, 0 6px 12px rgba(0, 0, 0, 0.35);
-      --key-shadow-pressed: 0 1px 0 #101412, 0 2px 5px rgba(0, 0, 0, 0.4);
+      --key-shadow: 0 3px 0 #101412, 0 4px 8px rgba(0, 0, 0, 0.32);
+      --key-shadow-pressed: 0 1px 0 #101412, 0 1px 3px rgba(0, 0, 0, 0.4);
       --border-subtle: rgba(164, 170, 165, 0.16);
       --text-primary: #F4F3ED;
       --text-secondary: #A4AAA5;
-      --panel-shadow: 0 24px 60px rgba(0, 0, 0, 0.42);
+      --panel-shadow: 0 12px 32px rgba(0, 0, 0, 0.38);
       --toast-bg: #262C29;
       --toast-text: #F4F3ED;
 
-      /* Layout & Motion */
-      --radius-sm: 8px;
-      --radius-md: 14px;
-      --radius-lg: 20px;
+      --radius-sm: 6px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
       --radius-full: 9999px;
       --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
       --font-mono: "JetBrains Mono", "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
-      --transition: 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+      --transition: 0.16s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     [data-theme="light"] {
@@ -63,18 +61,18 @@
       --key-text-muted: #5F6762;
       --key-text-active: #A8DCC0;
       --key-border: #D2D7D3;
-      --key-shadow: 0 4px 0 #C2C8C4, 0 6px 12px rgba(21, 26, 23, 0.08);
-      --key-shadow-pressed: 0 1px 0 #C2C8C4, 0 2px 4px rgba(21, 26, 23, 0.12);
+      --key-shadow: 0 3px 0 #C2C8C4, 0 4px 8px rgba(21, 26, 23, 0.08);
+      --key-shadow-pressed: 0 1px 0 #C2C8C4, 0 1px 3px rgba(21, 26, 23, 0.12);
       --border-subtle: rgba(21, 26, 23, 0.11);
       --text-primary: #151A17;
       --text-secondary: #5A625D;
-      --panel-shadow: 0 20px 50px rgba(21, 26, 23, 0.08);
+      --panel-shadow: 0 12px 30px rgba(21, 26, 23, 0.08);
       --toast-bg: #202522;
       --toast-text: #F4F3ED;
     }
 
     /* =====================================================================
-       2. RESET & BASE STYLES
+       2. RESET & BASE (LOCKED TO SINGLE VIEWPORT)
        ===================================================================== */
     *, *::before, *::after {
       box-sizing: border-box;
@@ -82,88 +80,17 @@
       padding: 0;
     }
 
-    html {
-      font-size: 16px;
-      scroll-behavior: smooth;
+    html, body {
+      height: 100%;
+      overflow: hidden;
     }
 
     body {
-      /* Remove extra outer padding and cap height to the viewport */
-  margin: 0;
-  padding: 10px 16px;
-  min-height: 100vh;
-  max-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  box-sizing: border-box;
-  overflow: hidden; /* prevents page scroll on desktop */
-}
-
-header {
-  padding: 8px 16px;
-  margin-bottom: 8px;
-}
-
-    /* Reduce textarea height so the keyboard stays above the fold */
-textarea, #typing-area {
-  height: 110px;       /* down from ~200px+ */
-  min-height: 85px;
-  padding: 12px 14px;
-  font-size: 0.95rem;
-}
-
-.toolbar, .stats-bar {
-  padding: 6px 12px;
-  gap: 8px;
-  font-size: 0.82rem;
-}
-    /* Tighten keyboard wrapper and key dimensions */
-.keyboard, #keyboard {
-  max-width: 980px;
-  width: 100%;
-  margin: 0 auto;
-  padding: 10px;
-  gap: 5px;
-}
-
-.key-row {
-  gap: 5px;
-}
-
-.key {
-  height: 40px;        /* down from ~52-56px */
-  min-width: 34px;
-  padding: 0 8px;
-  font-size: 0.8rem;
-  border-radius: 6px;
-}
-
-.key-sub, .key-shift-label {
-  font-size: 0.62rem;
-}
-
-/* Keep smaller screens scrollable if needed */
-@media (max-width: 900px) {
-  body {
-    max-height: none;
-    overflow-y: auto;
-  }
-  .key {
-    height: 36px;
-    font-size: 0.72rem;
-  }
-}
-    .app-container {
-  transform: scale(0.85);
-  transform-origin: top center;
-}
       font-family: var(--font-sans);
       background-color: var(--bg-page);
       color: var(--text-primary);
-      min-height: 100vh;
-      line-height: 1.5;
-      transition: background-color 0.3s ease, color 0.3s ease;
+      line-height: 1.4;
+      transition: background-color 0.25s ease, color 0.25s ease;
       -webkit-font-smoothing: antialiased;
       display: flex;
       flex-direction: column;
@@ -186,109 +113,98 @@ textarea, #typing-area {
 
     .app {
       width: 100%;
-      max-width: 1220px;
+      max-width: 1120px;
+      height: 100vh;
       margin: 0 auto;
-      padding: 24px 20px 44px;
+      padding: 12px 16px;
       display: flex;
       flex-direction: column;
-      gap: 20px;
-      flex: 1;
+      gap: 10px;
     }
 
     /* =====================================================================
-       3. HEADER
+       3. COMPACT HEADER
        ===================================================================== */
     .header {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 16px;
-      padding: 16px 22px;
+      flex-shrink: 0;
+      gap: 12px;
+      padding: 10px 16px;
       background: var(--bg-elevated);
       border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-lg);
+      border-radius: var(--radius-md);
       box-shadow: var(--panel-shadow);
     }
 
     .brand {
       display: flex;
       align-items: center;
-      gap: 14px;
+      gap: 10px;
     }
 
     .brand-mark {
-      width: 44px;
-      height: 44px;
-      border-radius: 12px;
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
       background: linear-gradient(145deg, #27302B, #171D1A);
       border: 1px solid rgba(168, 220, 192, 0.38);
       display: grid;
       place-items: center;
-      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.28);
       color: var(--mint);
       flex-shrink: 0;
     }
 
     .brand-title {
-      font-size: 1.35rem;
+      font-size: 1.15rem;
       font-weight: 800;
       letter-spacing: 0.14em;
-      line-height: 1.1;
+      line-height: 1.05;
       color: var(--text-primary);
     }
 
-    .brand-title span {
-      color: var(--mint);
-    }
-
-    [data-theme="light"] .brand-title span {
-      color: #3E8E68;
-    }
+    .brand-title span { color: var(--mint); }
+    [data-theme="light"] .brand-title span { color: #3E8E68; }
 
     .brand-tagline {
-      font-size: 0.78rem;
+      font-size: 0.65rem;
       color: var(--text-secondary);
       letter-spacing: 0.08em;
       text-transform: uppercase;
-      margin-top: 2px;
     }
 
     .header-controls {
       display: flex;
       align-items: center;
-      flex-wrap: wrap;
-      gap: 10px;
+      gap: 8px;
     }
 
     .status-pill {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      padding: 8px 14px;
+      gap: 6px;
+      padding: 6px 12px;
       border-radius: var(--radius-full);
       background: var(--bg-textarea);
       border: 1px solid var(--border-subtle);
-      font-size: 0.8rem;
+      font-size: 0.75rem;
       font-weight: 600;
       color: var(--text-secondary);
-      letter-spacing: 0.03em;
     }
 
     .status-dot {
-      width: 8px;
-      height: 8px;
+      width: 7px;
+      height: 7px;
       border-radius: 50%;
       background: var(--mint);
       box-shadow: 0 0 0 3px var(--mint-glow);
-      transition: background-color 0.2s ease;
     }
 
     .status-pill.active-mod {
       color: var(--mint);
       border-color: rgba(168, 220, 192, 0.45);
     }
-
     [data-theme="light"] .status-pill.active-mod {
       color: #205E41;
       border-color: rgba(32, 94, 65, 0.4);
@@ -297,13 +213,13 @@ textarea, #typing-area {
     .ctrl-btn {
       display: inline-flex;
       align-items: center;
-      gap: 7px;
-      padding: 9px 14px;
+      gap: 5px;
+      padding: 6px 11px;
       border-radius: var(--radius-full);
       background: var(--key-bg);
       border: 1px solid var(--key-border);
       color: var(--text-primary);
-      font-size: 0.82rem;
+      font-size: 0.76rem;
       font-weight: 600;
       transition: var(--transition);
     }
@@ -311,29 +227,30 @@ textarea, #typing-area {
     .ctrl-btn:hover {
       background: var(--key-bg-hover);
       border-color: var(--mint);
-      transform: translateY(-1px);
     }
 
     /* =====================================================================
-       4. MAIN TYPING AREA
+       4. MAIN TYPING AREA (FLEXIBLE MIDDLE)
        ===================================================================== */
     .editor-card {
       background: var(--bg-elevated);
       border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-lg);
+      border-radius: var(--radius-md);
       box-shadow: var(--panel-shadow);
       overflow: hidden;
       display: flex;
       flex-direction: column;
+      flex: 1 1 auto;
+      min-height: 0;
     }
 
     .editor-toolbar {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 12px;
-      padding: 14px 20px;
+      flex-shrink: 0;
+      gap: 10px;
+      padding: 8px 14px;
       border-bottom: 1px solid var(--border-subtle);
       background: rgba(255, 255, 255, 0.015);
     }
@@ -341,51 +258,40 @@ textarea, #typing-area {
     .stats-group {
       display: flex;
       align-items: center;
-      flex-wrap: wrap;
-      gap: 16px;
+      gap: 14px;
     }
 
     .stat-item {
       display: flex;
       align-items: baseline;
-      gap: 6px;
-      font-size: 0.82rem;
+      gap: 5px;
+      font-size: 0.76rem;
       color: var(--text-secondary);
     }
 
     .stat-item strong {
       font-family: var(--font-mono);
-      font-size: 0.96rem;
+      font-size: 0.88rem;
       font-weight: 700;
       color: var(--text-primary);
-      min-width: 18px;
     }
 
-    .stat-item.wpm strong {
-      color: var(--mint);
-    }
-
-    [data-theme="light"] .stat-item.wpm strong {
-      color: #2B7A54;
-    }
+    .stat-item.wpm strong { color: var(--mint); }
+    [data-theme="light"] .stat-item.wpm strong { color: #2B7A54; }
 
     .action-group {
       display: flex;
       align-items: center;
-      flex-wrap: wrap;
-      gap: 8px;
+      gap: 6px;
     }
 
     .action-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 7px 12px;
+      padding: 5px 10px;
       border-radius: var(--radius-sm);
       background: var(--key-bg-mod);
       border: 1px solid var(--key-border);
       color: var(--text-primary);
-      font-size: 0.8rem;
+      font-size: 0.74rem;
       font-weight: 600;
       transition: var(--transition);
     }
@@ -412,22 +318,23 @@ textarea, #typing-area {
     }
 
     .textarea-wrap {
-      position: relative;
-      padding: 18px 20px;
+      flex: 1 1 auto;
+      padding: 12px 16px;
       background: var(--bg-textarea);
+      min-height: 0;
+      display: flex;
     }
 
     #editor {
       width: 100%;
-      min-height: 175px;
-      max-height: 360px;
-      resize: vertical;
+      height: 100%;
+      resize: none;
       border: none;
       background: transparent;
       color: var(--text-primary);
       font-family: var(--font-sans);
-      font-size: 1.12rem;
-      line-height: 1.7;
+      font-size: 1rem;
+      line-height: 1.6;
       caret-color: var(--mint);
       outline: none;
     }
@@ -438,13 +345,14 @@ textarea, #typing-area {
     }
 
     /* =====================================================================
-       5. VIRTUAL KEYBOARD CHASSIS
+       5. STATIC VIRTUAL KEYBOARD CHASSIS
        ===================================================================== */
     .keyboard-shell {
+      flex-shrink: 0;
       background: var(--bg-chassis);
       border: 1px solid var(--border-subtle);
       border-radius: var(--radius-lg);
-      padding: 18px;
+      padding: 12px;
       box-shadow: var(--panel-shadow);
       user-select: none;
       -webkit-user-select: none;
@@ -453,34 +361,34 @@ textarea, #typing-area {
     .keyboard {
       display: flex;
       flex-direction: column;
-      gap: 9px;
+      gap: 6px;
       width: 100%;
     }
 
     .kb-row {
       display: flex;
-      gap: 8px;
+      gap: 6px;
       width: 100%;
     }
 
     .key {
       position: relative;
-      height: 54px;
+      height: 44px;
       flex: 1 1 0;
       min-width: 0;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      border-radius: 10px;
+      border-radius: 8px;
       background: var(--key-bg);
       border: 1px solid var(--key-border);
       color: var(--key-text);
-      font-size: 0.96rem;
+      font-size: 0.88rem;
       font-weight: 600;
       box-shadow: var(--key-shadow);
-      transition: transform 0.08s ease, background-color 0.1s ease, box-shadow 0.08s ease, color 0.1s ease, border-color 0.1s ease;
-      padding: 4px 6px;
+      transition: transform 0.07s ease, background-color 0.09s ease, box-shadow 0.07s ease;
+      padding: 2px 4px;
       touch-action: manipulation;
     }
 
@@ -492,14 +400,14 @@ textarea, #typing-area {
     .key.mod {
       background: var(--key-bg-mod);
       color: var(--key-text-muted);
-      font-size: 0.78rem;
+      font-size: 0.72rem;
       font-weight: 700;
-      letter-spacing: 0.03em;
+      letter-spacing: 0.02em;
     }
 
     .key.pressed,
     .key:active {
-      transform: translateY(3px);
+      transform: translateY(2px);
       background: var(--key-bg-active);
       color: var(--key-text-active);
       border-color: var(--key-bg-active);
@@ -521,13 +429,13 @@ textarea, #typing-area {
     .key.toggled::after {
       content: "";
       position: absolute;
-      top: 7px;
-      right: 8px;
-      width: 6px;
-      height: 6px;
+      top: 5px;
+      right: 6px;
+      width: 5px;
+      height: 5px;
       border-radius: 50%;
       background: var(--mint);
-      box-shadow: 0 0 8px var(--mint);
+      box-shadow: 0 0 6px var(--mint);
     }
 
     [data-theme="light"] .key.toggled::after {
@@ -535,19 +443,17 @@ textarea, #typing-area {
       box-shadow: none;
     }
 
-    /* Key dual-legend (symbols & numbers) */
     .key-sub {
-      font-size: 0.68rem;
+      font-size: 0.62rem;
       font-weight: 500;
       color: var(--key-text-muted);
       line-height: 1;
-      margin-bottom: 2px;
-      transition: color 0.1s ease;
+      margin-bottom: 1px;
     }
 
     .key-main {
-      font-size: 0.96rem;
-      line-height: 1.1;
+      font-size: 0.88rem;
+      line-height: 1.05;
     }
 
     .key.pressed .key-sub,
@@ -556,19 +462,18 @@ textarea, #typing-area {
       opacity: 0.85;
     }
 
-    /* Shifted legend emphasis */
     .keyboard.shifted .key-sub {
-      font-size: 0.96rem;
+      font-size: 0.88rem;
       font-weight: 700;
       color: var(--key-text);
       margin-bottom: 0;
     }
 
     .keyboard.shifted .key-main.dual {
-      font-size: 0.68rem;
+      font-size: 0.62rem;
       font-weight: 500;
       color: var(--key-text-muted);
-      margin-top: 2px;
+      margin-top: 1px;
     }
 
     .keyboard.shifted .key.pressed .key-sub,
@@ -582,84 +487,77 @@ textarea, #typing-area {
     .w-175 { flex: 1.75 1 0; }
     .w-200 { flex: 2.0 1 0; }
     .w-225 { flex: 2.25 1 0; }
-    .w-250 { flex: 2.5 1 0; }
     .w-space { flex: 5.5 1 0; }
 
     /* Compact Layout Mode */
     .keyboard-shell.compact .key {
-      height: 46px;
-      font-size: 0.86rem;
+      height: 36px;
+      font-size: 0.8rem;
     }
-    .keyboard-shell.compact .keyboard {
-      gap: 6px;
-    }
-    .keyboard-shell.compact .kb-row {
-      gap: 5px;
-    }
-    .keyboard-shell.compact .nav-extra {
-      display: none;
-    }
+    .keyboard-shell.compact .keyboard { gap: 4px; }
+    .keyboard-shell.compact .kb-row { gap: 4px; }
+    .keyboard-shell.compact .nav-extra { display: none; }
 
     /* Arrow cluster */
     .arrow-cluster {
       display: flex;
-      gap: 6px;
+      gap: 4px;
       flex: 3.1 1 0;
     }
 
     .arrow-stack {
       display: flex;
       flex-direction: column;
-      gap: 4px;
+      gap: 3px;
       flex: 1 1 0;
     }
 
     .arrow-stack .key {
-      height: 25px;
-      font-size: 0.72rem;
-      border-radius: 7px;
+      height: 20px;
+      font-size: 0.66rem;
+      border-radius: 6px;
       padding: 0;
     }
 
     .keyboard-shell.compact .arrow-stack .key {
-      height: 21px;
+      height: 16.5px;
     }
 
     /* =====================================================================
-       6. SHORTCUTS LEGEND & FOOTER
+       6. COMPACT SHORTCUTS FOOTER
        ===================================================================== */
     .shortcuts-panel {
+      flex-shrink: 0;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 12px 24px;
-      padding: 14px 20px;
+      gap: 12px;
+      padding: 7px 14px;
       background: var(--bg-elevated);
       border: 1px solid var(--border-subtle);
       border-radius: var(--radius-md);
-      font-size: 0.8rem;
+      font-size: 0.72rem;
       color: var(--text-secondary);
     }
 
     .shortcut-list {
       display: flex;
       flex-wrap: wrap;
-      gap: 12px 20px;
+      gap: 10px 16px;
     }
 
     .shortcut-item {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 4px;
     }
 
     kbd {
       font-family: var(--font-mono);
-      font-size: 0.72rem;
+      font-size: 0.66rem;
       font-weight: 700;
-      padding: 3px 7px;
-      border-radius: 5px;
+      padding: 2px 5px;
+      border-radius: 4px;
       background: var(--key-bg);
       border: 1px solid var(--key-border);
       color: var(--text-primary);
@@ -670,12 +568,12 @@ textarea, #typing-area {
        ===================================================================== */
     .toast-container {
       position: fixed;
-      bottom: 24px;
-      right: 24px;
+      top: 16px;
+      right: 16px;
       z-index: 1000;
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 6px;
       pointer-events: none;
     }
 
@@ -684,55 +582,48 @@ textarea, #typing-area {
       color: var(--toast-text);
       border: 1px solid rgba(168, 220, 192, 0.35);
       border-left: 4px solid var(--mint);
-      padding: 11px 16px;
-      border-radius: 10px;
-      font-size: 0.84rem;
+      padding: 9px 14px;
+      border-radius: 8px;
+      font-size: 0.78rem;
       font-weight: 500;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
-      animation: toastIn 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+      animation: toastIn 0.2s ease;
     }
 
     @keyframes toastIn {
-      from { transform: translateY(14px); opacity: 0; }
+      from { transform: translateY(-10px); opacity: 0; }
       to { transform: translateY(0); opacity: 1; }
     }
 
     /* =====================================================================
-       8. RESPONSIVE MEDIA QUERIES
+       8. SMALL HEIGHT / TABLET SAFETY
        ===================================================================== */
-    @media (max-width: 960px) {
-      .key { height: 48px; font-size: 0.86rem; }
-      .key-sub { font-size: 0.6rem; }
-      .kb-row { gap: 5px; }
-      .keyboard { gap: 6px; }
-      .keyboard-shell { padding: 12px; }
-      .arrow-stack .key { height: 22px; }
+    @media (max-height: 660px) {
+      .app { padding: 8px 12px; gap: 6px; }
+      .header { padding: 6px 12px; }
+      .key { height: 36px; font-size: 0.8rem; }
+      .arrow-stack .key { height: 16.5px; }
+      .shortcuts-panel { display: none; }
     }
 
     @media (max-width: 720px) {
-      .app { padding: 14px 10px 32px; gap: 14px; }
-      .header { padding: 14px 16px; }
-      .editor-toolbar { padding: 12px 14px; }
-      #editor { min-height: 140px; font-size: 1rem; }
-      .keyboard-shell { padding: 8px 6px; border-radius: 14px; overflow-x: auto; }
-      .keyboard { min-width: 560px; gap: 5px; }
-      .kb-row { gap: 4px; }
-      .key { height: 44px; border-radius: 7px; padding: 2px 3px; font-size: 0.82rem; }
-      .key.mod { font-size: 0.68rem; }
-      .toast-container { left: 16px; right: 16px; bottom: 16px; }
-      .toast { text-align: center; }
+      html, body { height: auto; overflow-y: auto; }
+      .app { height: auto; min-height: 100vh; }
+      .header { flex-wrap: wrap; }
+      .editor-toolbar { flex-wrap: wrap; }
+      #editor { min-height: 120px; }
+      .keyboard-shell { overflow-x: auto; padding: 8px; }
+      .keyboard { min-width: 560px; }
     }
   </style>
 </head>
 <body>
   <div class="app">
-    <!-- =================================================================
-         HEADER
-         ================================================================= -->
+    <!-- HEADER -->
     <header class="header">
       <div class="brand">
         <div class="brand-mark" aria-hidden="true">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <rect x="2" y="4" width="20" height="16" rx="3"></rect>
             <path d="M6 8h.01M10 8h.01M14 8h.01M18 8h.01M8 12h.01M12 12h.01M16 12h.01M7 16h10"></path>
           </svg>
@@ -750,7 +641,7 @@ textarea, #typing-area {
         </div>
 
         <button class="ctrl-btn" id="layoutToggleBtn" aria-label="Toggle keyboard layout">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <rect x="3" y="3" width="7" height="7"></rect>
             <rect x="14" y="3" width="7" height="7"></rect>
             <rect x="14" y="14" width="7" height="7"></rect>
@@ -760,7 +651,7 @@ textarea, #typing-area {
         </button>
 
         <button class="ctrl-btn" id="resetStateBtn" aria-label="Reset keyboard state" title="Reset Shift, Caps, Ctrl, Alt">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
             <path d="M3 3v5h5"></path>
           </svg>
@@ -768,7 +659,7 @@ textarea, #typing-area {
         </button>
 
         <button class="ctrl-btn" id="themeToggleBtn" aria-label="Toggle dark and light theme">
-          <svg id="themeIcon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <svg id="themeIcon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <circle cx="12" cy="12" r="5"></circle>
             <line x1="12" y1="1" x2="12" y2="3"></line>
             <line x1="12" y1="21" x2="12" y2="23"></line>
@@ -784,20 +675,18 @@ textarea, #typing-area {
       </div>
     </header>
 
-    <!-- =================================================================
-         MAIN TYPING AREA
-         ================================================================= -->
+    <!-- MAIN TYPING AREA -->
     <main class="editor-card">
       <div class="editor-toolbar">
         <div class="stats-group" aria-label="Typing statistics">
-          <div class="stat-item"><strong id="charCount">0</strong> Characters</div>
+          <div class="stat-item"><strong id="charCount">0</strong> Chars</div>
           <div class="stat-item"><strong id="wordCount">0</strong> Words</div>
           <div class="stat-item wpm"><strong id="wpmCount">0</strong> WPM</div>
         </div>
 
         <div class="action-group">
           <button class="action-btn" id="selectAllBtn" aria-label="Select all text">Select All</button>
-          <button class="action-btn primary" id="copyBtn" aria-label="Copy text">Copy Text</button>
+          <button class="action-btn primary" id="copyBtn" aria-label="Copy text">Copy</button>
           <button class="action-btn" id="downloadBtn" aria-label="Download text as .txt file">Download .txt</button>
           <button class="action-btn danger" id="clearBtn" aria-label="Clear text">Clear</button>
         </div>
@@ -813,18 +702,12 @@ textarea, #typing-area {
       </div>
     </main>
 
-    <!-- =================================================================
-         VIRTUAL KEYBOARD
-         ================================================================= -->
+    <!-- VIRTUAL KEYBOARD -->
     <section class="keyboard-shell" id="keyboardShell" aria-label="Interactive QWERTY Virtual Keyboard">
-      <div class="keyboard" id="keyboard">
-        <!-- Rows are dynamically generated from structured key definitions -->
-      </div>
+      <div class="keyboard" id="keyboard"></div>
     </section>
 
-    <!-- =================================================================
-         KEYBOARD SHORTCUTS LEGEND
-         ================================================================= -->
+    <!-- SHORTCUTS FOOTER -->
     <footer class="shortcuts-panel" aria-label="Keyboard shortcuts">
       <div class="shortcut-list">
         <span class="shortcut-item"><kbd>Ctrl</kbd>+<kbd>A</kbd> Select All</span>
@@ -833,21 +716,18 @@ textarea, #typing-area {
         <span class="shortcut-item"><kbd>Home</kbd>/<kbd>End</kbd> Line Start/End</span>
         <span class="shortcut-item"><kbd>Tab</kbd> 4 Spaces</span>
       </div>
-      <span style="font-size:0.76rem; opacity:0.8;">KEYORA &bull; Physical &amp; Touch Ready</span>
+      <span style="opacity:0.75;">KEYORA &bull; Static Layout</span>
     </footer>
   </div>
 
-  <!-- Toast Container -->
+  <!-- TOASTS -->
   <div class="toast-container" id="toastContainer" aria-live="polite"></div>
 
   <script>
     "use strict";
 
-    /* =====================================================================
-       1. KEYBOARD LAYOUT DEFINITION (Full QWERTY)
-       ===================================================================== */
+    /* 1. KEYBOARD LAYOUT DEFINITION */
     const KEYBOARD_ROWS = [
-      // Row 1: Numbers & Backspace
       [
         { code: "Backquote", main: "`", shift: "~" },
         { code: "Digit1", main: "1", shift: "!" },
@@ -864,7 +744,6 @@ textarea, #typing-area {
         { code: "Equal", main: "=", shift: "+" },
         { code: "Backspace", label: "⌫ Back", type: "mod", cls: "w-200", aria: "Backspace" }
       ],
-      // Row 2: Tab + QWERTY + Brackets + Backslash
       [
         { code: "Tab", label: "Tab ⇥", type: "mod", cls: "w-150", aria: "Tab" },
         { code: "KeyQ", main: "q", alpha: true },
@@ -881,7 +760,6 @@ textarea, #typing-area {
         { code: "BracketRight", main: "]", shift: "}" },
         { code: "Backslash", main: "\\", shift: "|", cls: "w-150" }
       ],
-      // Row 3: Caps Lock + ASDF + Quotes + Enter
       [
         { code: "CapsLock", label: "Caps", type: "mod", cls: "w-175", aria: "Caps Lock" },
         { code: "KeyA", main: "a", alpha: true },
@@ -897,7 +775,6 @@ textarea, #typing-area {
         { code: "Quote", main: "'", shift: '"' },
         { code: "Enter", label: "Enter ↵", type: "mod", cls: "w-225", aria: "Enter" }
       ],
-      // Row 4: Shift + ZXCV + Symbols + Shift
       [
         { code: "ShiftLeft", label: "⇧ Shift", type: "mod", cls: "w-225", aria: "Left Shift" },
         { code: "KeyZ", main: "z", alpha: true },
@@ -912,7 +789,6 @@ textarea, #typing-area {
         { code: "Slash", main: "/", shift: "?" },
         { code: "ShiftRight", label: "Shift ⇧", type: "mod", cls: "w-225", aria: "Right Shift" }
       ],
-      // Row 5: Modifiers, Space, Nav keys & Arrows
       [
         { code: "ControlLeft", label: "Ctrl", type: "mod", cls: "w-125", aria: "Control" },
         { code: "AltLeft", label: "Alt", type: "mod", cls: "w-125", aria: "Alt" },
@@ -924,9 +800,7 @@ textarea, #typing-area {
       ]
     ];
 
-    /* =====================================================================
-       2. APPLICATION STATE & DOM REFERENCES
-       ===================================================================== */
+    /* 2. STATE & DOM */
     const state = {
       shiftActive: false,
       physicalShift: false,
@@ -948,12 +822,9 @@ textarea, #typing-area {
     const wordCountEl = document.getElementById("wordCount");
     const wpmCountEl = document.getElementById("wpmCount");
     const toastContainer = document.getElementById("toastContainer");
-
     const keyElementsMap = new Map();
 
-    /* =====================================================================
-       3. BUILD VIRTUAL KEYBOARD DOM
-       ===================================================================== */
+    /* 3. BUILD KEYBOARD */
     function createKeyButton(def) {
       const btn = document.createElement("button");
       btn.type = "button";
@@ -969,7 +840,6 @@ textarea, #typing-area {
         btn.textContent = def.label || def.main;
       }
 
-      // Prevent textarea from losing focus when clicking virtual keys
       btn.addEventListener("mousedown", (e) => e.preventDefault());
       btn.addEventListener("pointerdown", (e) => {
         e.preventDefault();
@@ -996,26 +866,22 @@ textarea, #typing-area {
           if (def.type === "arrows") {
             const cluster = document.createElement("div");
             cluster.className = "arrow-cluster";
-
             const leftBtn = createKeyButton({ code: "ArrowLeft", label: "←", type: "mod", aria: "Arrow Left" });
             const rightBtn = createKeyButton({ code: "ArrowRight", label: "→", type: "mod", aria: "Arrow Right" });
-
             const stack = document.createElement("div");
             stack.className = "arrow-stack";
-            const upBtn = createKeyButton({ code: "ArrowUp", label: "↑", type: "mod", aria: "Arrow Up" });
-            const downBtn = createKeyButton({ code: "ArrowDown", label: "↓", type: "mod", aria: "Arrow Down" });
-            stack.append(upBtn, downBtn);
-
+            stack.append(
+              createKeyButton({ code: "ArrowUp", label: "↑", type: "mod", aria: "Arrow Up" }),
+              createKeyButton({ code: "ArrowDown", label: "↓", type: "mod", aria: "Arrow Down" })
+            );
             cluster.append(leftBtn, stack, rightBtn);
             rowEl.appendChild(cluster);
           } else {
             rowEl.appendChild(createKeyButton(def));
           }
         });
-
         keyboardEl.appendChild(rowEl);
       });
-
       syncModifierUI();
     }
 
@@ -1027,18 +893,14 @@ textarea, #typing-area {
         .replace(/"/g, "&quot;");
     }
 
-    /* =====================================================================
-       4. MODIFIER STATE & UI SYNC
-       ===================================================================== */
+    /* 4. MODIFIERS */
     function isShiftOn() {
       return state.shiftActive || state.physicalShift;
     }
 
     function syncModifierUI() {
       const shifted = isShiftOn();
-      // Correct Shift + Caps Lock XOR behavior for letters
       const upperLetters = shifted !== state.capsLock;
-
       keyboardEl.classList.toggle("shifted", shifted);
 
       KEYBOARD_ROWS.flat().forEach((def) => {
@@ -1054,12 +916,11 @@ textarea, #typing-area {
       });
 
       toggleKeyClass("CapsLock", state.capsLock);
-      toggleKeyClass("ShiftLeft", state.shiftActive || state.physicalShift);
-      toggleKeyClass("ShiftRight", state.shiftActive || state.physicalShift);
+      toggleKeyClass("ShiftLeft", shifted);
+      toggleKeyClass("ShiftRight", shifted);
       toggleKeyClass("ControlLeft", state.ctrlActive);
       toggleKeyClass("AltLeft", state.altActive);
 
-      // Update header status pill
       const activeLabels = [];
       if (state.capsLock) activeLabels.push("Caps");
       if (shifted) activeLabels.push("Shift");
@@ -1090,15 +951,12 @@ textarea, #typing-area {
       if (!silent) showToast("Keyboard state reset");
     }
 
-    /* =====================================================================
-       5. TEXT INSERTION, DELETION & CURSOR MOVEMENT
-       ===================================================================== */
+    /* 5. TEXT & CURSOR */
     function insertAtCursor(text) {
       editor.focus();
       const start = editor.selectionStart;
       const end = editor.selectionEnd;
       const val = editor.value;
-
       editor.value = val.slice(0, start) + text + val.slice(end);
       const nextPos = start + text.length;
       editor.setSelectionRange(nextPos, nextPos);
@@ -1111,7 +969,6 @@ textarea, #typing-area {
       const start = editor.selectionStart;
       const end = editor.selectionEnd;
       const val = editor.value;
-
       if (start !== end) {
         editor.value = val.slice(0, start) + val.slice(end);
         editor.setSelectionRange(start, start);
@@ -1127,7 +984,6 @@ textarea, #typing-area {
       const start = editor.selectionStart;
       const end = editor.selectionEnd;
       const val = editor.value;
-
       if (start !== end) {
         editor.value = val.slice(0, start) + val.slice(end);
         editor.setSelectionRange(start, start);
@@ -1164,10 +1020,7 @@ textarea, #typing-area {
       const val = editor.value;
       const pos = editor.selectionStart;
       const lines = val.split("\n");
-
-      let charCount = 0;
-      let currentLine = 0;
-      let col = 0;
+      let charCount = 0, currentLine = 0, col = 0;
 
       for (let i = 0; i < lines.length; i++) {
         const lineLen = lines[i].length;
@@ -1180,106 +1033,82 @@ textarea, #typing-area {
       }
 
       const targetLine = currentLine + direction;
-      if (targetLine < 0) {
-        editor.setSelectionRange(0, 0);
-        return;
-      }
-      if (targetLine >= lines.length) {
-        editor.setSelectionRange(val.length, val.length);
-        return;
-      }
+      if (targetLine < 0) return editor.setSelectionRange(0, 0);
+      if (targetLine >= lines.length) return editor.setSelectionRange(val.length, val.length);
 
       let targetPos = 0;
-      for (let i = 0; i < targetLine; i++) {
-        targetPos += lines[i].length + 1;
-      }
+      for (let i = 0; i < targetLine; i++) targetPos += lines[i].length + 1;
       targetPos += Math.min(col, lines[targetLine].length);
       editor.setSelectionRange(targetPos, targetPos);
     }
 
-    /* =====================================================================
-       6. VIRTUAL KEY DISPATCHER
-       ===================================================================== */
+    /* 6. VIRTUAL KEY DISPATCH */
     function handleVirtualKey(def) {
       const code = def.code;
 
-      // Modifier toggles
       if (code === "ShiftLeft" || code === "ShiftRight") {
         state.shiftActive = !state.shiftActive;
-        syncModifierUI();
-        return;
+        return syncModifierUI();
       }
       if (code === "CapsLock") {
         state.capsLock = !state.capsLock;
-        syncModifierUI();
-        return;
+        return syncModifierUI();
       }
       if (code === "ControlLeft") {
         state.ctrlActive = !state.ctrlActive;
-        syncModifierUI();
-        return;
+        return syncModifierUI();
       }
       if (code === "AltLeft") {
         state.altActive = !state.altActive;
-        syncModifierUI();
-        return;
+        return syncModifierUI();
       }
 
-      // Ctrl shortcuts when virtual Ctrl is active
       if (state.ctrlActive) {
         if (code === "KeyA") {
           editor.focus();
           editor.select();
           showToast("All text selected");
           state.ctrlActive = false;
-          syncModifierUI();
-          return;
+          return syncModifierUI();
         }
         if (code === "KeyC") {
           copyText(true);
           state.ctrlActive = false;
-          syncModifierUI();
-          return;
+          return syncModifierUI();
         }
       }
 
-      // Special functional keys
       switch (code) {
-        case "Backspace": handleBackspace(); return;
-        case "Delete": handleDelete(); return;
-        case "Enter": insertAtCursor("\n"); return;
-        case "Tab": insertAtCursor("    "); return;
-        case "Space": insertAtCursor(" "); return;
-        case "ArrowLeft": moveCursorHorizontal(-1); return;
-        case "ArrowRight": moveCursorHorizontal(1); return;
-        case "ArrowUp": moveCursorVertical(-1); return;
-        case "ArrowDown": moveCursorVertical(1); return;
-        case "Home": moveCursorHomeEnd(false); return;
-        case "End": moveCursorHomeEnd(true); return;
+        case "Backspace": return handleBackspace();
+        case "Delete": return handleDelete();
+        case "Enter": return insertAtCursor("\n");
+        case "Tab": return insertAtCursor("    ");
+        case "Space": return insertAtCursor(" ");
+        case "ArrowLeft": return moveCursorHorizontal(-1);
+        case "ArrowRight": return moveCursorHorizontal(1);
+        case "ArrowUp": return moveCursorVertical(-1);
+        case "ArrowDown": return moveCursorVertical(1);
+        case "Home": return moveCursorHomeEnd(false);
+        case "End": return moveCursorHomeEnd(true);
       }
 
-      // Printable character keys
       const shifted = isShiftOn();
       let char = def.main;
       if (def.alpha) {
-        const isUpper = shifted !== state.capsLock;
-        char = isUpper ? char.toUpperCase() : char.toLowerCase();
+        char = (shifted !== state.capsLock) ? char.toUpperCase() : char.toLowerCase();
       } else if (def.shift && shifted) {
         char = def.shift;
       }
 
       insertAtCursor(char);
 
-      // One-shot virtual Shift resets after one character
       if (state.shiftActive) {
         state.shiftActive = false;
         syncModifierUI();
       }
     }
 
-    /* =====================================================================
-       7. PHYSICAL KEYBOARD SYNCHRONIZATION (No Duplicate Insertion)
-       ===================================================================== */
+    /* 7. PHYSICAL KEYBOARD SYNC */
     window.addEventListener("keydown", (e) => {
       const el = keyElementsMap.get(e.code);
       if (el) el.classList.add("pressed");
@@ -1292,13 +1121,9 @@ textarea, #typing-area {
         state.capsLock = e.getModifierState("CapsLock");
         syncModifierUI();
       }
-
-      // Only record stats for printable keys
       if (e.key.length === 1 && !e.ctrlKey && !e.metaKey) {
         recordTypingActivity();
       }
-
-      // Allow native typing inside #editor without duplicating
       if (document.activeElement === editor) {
         if (e.key === "Tab") {
           e.preventDefault();
@@ -1306,8 +1131,6 @@ textarea, #typing-area {
         }
         return;
       }
-
-      // If focus is elsewhere, focus editor automatically
       if (!e.ctrlKey && !e.metaKey && e.key.length === 1) {
         editor.focus();
       }
@@ -1335,13 +1158,9 @@ textarea, #typing-area {
 
     editor.addEventListener("input", updateStats);
 
-    /* =====================================================================
-       8. LIVE STATS & WPM TRACKING
-       ===================================================================== */
+    /* 8. STATS & WPM */
     function recordTypingActivity() {
-      if (!state.typingStartTime) {
-        state.typingStartTime = Date.now();
-      }
+      if (!state.typingStartTime) state.typingStartTime = Date.now();
       state.keystrokes++;
     }
 
@@ -1349,7 +1168,6 @@ textarea, #typing-area {
       const text = editor.value;
       const chars = text.length;
       const words = text.trim() ? text.trim().split(/\s+/).length : 0;
-
       charCountEl.textContent = chars;
       wordCountEl.textContent = words;
 
@@ -1359,19 +1177,15 @@ textarea, #typing-area {
         wpmCountEl.textContent = "0";
         return;
       }
-
       if (state.typingStartTime) {
         const minutes = (Date.now() - state.typingStartTime) / 60000;
         if (minutes > 0.02) {
-          const wpm = Math.round((chars / 5) / minutes);
-          wpmCountEl.textContent = Math.min(wpm, 250);
+          wpmCountEl.textContent = Math.min(Math.round((chars / 5) / minutes), 250);
         }
       }
     }
 
-    /* =====================================================================
-       9. TOOLBAR ACTIONS & TOASTS
-       ===================================================================== */
+    /* 9. ACTIONS & TOASTS */
     function showToast(message) {
       const toast = document.createElement("div");
       toast.className = "toast";
@@ -1379,21 +1193,17 @@ textarea, #typing-area {
       toastContainer.appendChild(toast);
       setTimeout(() => {
         toast.style.opacity = "0";
-        toast.style.transform = "translateY(10px)";
-        toast.style.transition = "all 0.22s ease";
-        setTimeout(() => toast.remove(), 230);
-      }, 2400);
+        toast.style.transform = "translateY(-8px)";
+        toast.style.transition = "all 0.2s ease";
+        setTimeout(() => toast.remove(), 220);
+      }, 2200);
     }
 
     async function copyText(selectedOnly = false) {
       const start = editor.selectionStart;
       const end = editor.selectionEnd;
       const text = selectedOnly && start !== end ? editor.value.slice(start, end) : editor.value;
-
-      if (!text) {
-        showToast("Nothing to copy yet");
-        return;
-      }
+      if (!text) return showToast("Nothing to copy yet");
 
       try {
         await navigator.clipboard.writeText(text);
@@ -1419,10 +1229,7 @@ textarea, #typing-area {
 
     document.getElementById("downloadBtn").addEventListener("click", () => {
       const text = editor.value;
-      if (!text) {
-        showToast("Type something before downloading");
-        return;
-      }
+      if (!text) return showToast("Type something before downloading");
       const blob = new Blob([text], { type: "text/plain;charset=utf-8" });
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
@@ -1434,17 +1241,13 @@ textarea, #typing-area {
     });
 
     document.getElementById("clearBtn").addEventListener("click", () => {
-      if (!editor.value) {
-        showToast("Editor is already empty");
-        return;
-      }
+      if (!editor.value) return showToast("Editor is already empty");
       editor.value = "";
       updateStats();
       editor.focus();
       showToast("Text cleared");
     });
 
-    // Theme toggle (preserves text)
     document.getElementById("themeToggleBtn").addEventListener("click", () => {
       state.theme = state.theme === "dark" ? "light" : "dark";
       document.documentElement.setAttribute("data-theme", state.theme);
@@ -1452,7 +1255,6 @@ textarea, #typing-area {
       showToast(`Switched to ${state.theme} theme`);
     });
 
-    // Layout toggle (Standard vs Compact)
     document.getElementById("layoutToggleBtn").addEventListener("click", () => {
       state.compact = !state.compact;
       keyboardShell.classList.toggle("compact", state.compact);
@@ -1460,10 +1262,8 @@ textarea, #typing-area {
       showToast(`${state.compact ? "Compact" : "Standard"} layout enabled`);
     });
 
-    // Reset keyboard state
     document.getElementById("resetStateBtn").addEventListener("click", () => resetModifiers(false));
 
-    // Initialize
     buildKeyboard();
     updateStats();
   </script>
